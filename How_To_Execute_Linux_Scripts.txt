@@ -1,0 +1,93 @@
+================================================================================
+HOW TO EXECUTE LINUX SHELL SCRIPTS (.sh) & C PROGRAMS (.c) ON RED HAT LINUX
+================================================================================
+
+METHOD 1: EXECUTING A SHELL SCRIPT (.sh) - STEP BY STEP
+-------------------------------------------------------
+
+Step 1: Open Terminal in Red Hat Linux
+  - Press Super/Activities -> search "Terminal", OR right-click Desktop -> "Open in Terminal".
+
+Step 2: Go to the folder where you want to create/run the script
+  cd ~/Desktop          (or wherever your files are saved)
+
+Step 3: Create the script file
+  Option A (using nano editor):
+    nano script.sh
+    -> Type or paste the shell script code.
+    -> Press Ctrl + O, then Enter (to save).
+    -> Press Ctrl + X (to exit).
+
+  Option B (using vi editor):
+    vi script.sh
+    -> Press 'i' to enter Insert mode.
+    -> Type or paste the code.
+    -> Press Esc, type :wq and press Enter (to save and exit).
+
+  Option C (using cat):
+    cat > script.sh
+    -> Paste the code, press Enter, then press Ctrl + D to save.
+
+Step 4: Give Execute Permission (IMPORTANT)
+  chmod +x script.sh
+
+  (You can verify permission with: ls -l script.sh  -> it should show -rwxr-xr-x)
+
+Step 5: Run / Execute the Shell Script
+  ./script.sh
+
+  Alternative way (without chmod +x):
+    bash script.sh
+    OR
+    sh script.sh
+
+  (Note: Practical 4 datecheck.sh uses [[ ... ]] and <<< which require bash,
+   so always use ./datecheck.sh or bash datecheck.sh — NOT sh datecheck.sh!)
+
+
+COMMON ERROR WHEN COPYING SCRIPTS FROM WINDOWS TO LINUX:
+--------------------------------------------------------
+If you see:
+  bash: ./script.sh: /bin/bash^M: bad interpreter: No such file or directory
+Fix it by running:
+  sed -i 's/\r$//' script.sh
+Then run again:
+  ./script.sh
+
+
+================================================================================
+METHOD 2: COMPILING & EXECUTING A C PROGRAM (.c) ON RED HAT LINUX
+================================================================================
+
+Step 1: Create the C file
+  nano program.c        (paste code, Ctrl+O, Enter, Ctrl+X)
+
+Step 2: Compile using GCC compiler
+  gcc program.c -o program
+
+  (If gcc says "command not found", install it using: sudo dnf install gcc -y)
+
+Step 3: Run the compiled program
+  ./program
+
+  (If the program takes command-line arguments like Practical 8):
+  ./largest 25 40 18
+
+
+================================================================================
+QUICK EXAM CHEAT SHEET (ALL FILES)
+================================================================================
+  Practical 2:  chmod +x prog.sh       && ./prog.sh
+  Practical 3:  chmod +x sumdigits.sh  && ./sumdigits.sh
+  Practical 4:  chmod +x datecheck.sh  && ./datecheck.sh
+  Practical 5:  chmod +x palindrome.sh && ./palindrome.sh
+  Practical 6:  chmod +x greeting.sh   && ./greeting.sh
+  Practical 7:  gcc child.c -o child   && ./child
+  Practical 8:  gcc largest.c -o largest && ./largest 25 40 18
+  Practical 9:  chmod +x pattern.sh    && ./pattern.sh
+  Practical 10: chmod +x filecheck.sh  && ./filecheck.sh
+  Practical 11: gcc process.c -o process && ./process
+  Practical 12: gcc fcfs.c -o fcfs     && ./fcfs
+                gcc rr.c -o rr         && ./rr
+  Practical 13: gcc banker.c -o banker && ./banker
+================================================================================
