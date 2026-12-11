@@ -1,0 +1,335 @@
+================================================================================
+OPERATING SYSTEM LABORATORY (03010503PC06) - RED HAT LINUX (RHEL) COMMAND GUIDE
+================================================================================
+
+BEFORE YOU START ON RED HAT LINUX:
+----------------------------------
+1. Open the Terminal in Red Hat Linux.
+2. Check if gcc is installed (needed for Practicals 7, 8, 11, 12, 13):
+   gcc --version
+   (If not installed, run as root/sudo:  sudo dnf install gcc -y)
+3. If you copied .sh files from Windows, convert Windows line endings (CRLF) to Linux (LF):
+   sed -i 's/\r$//' *.sh
+   (Otherwise bash may show: "/bin/bash^M: bad interpreter")
+4. To create/edit any file in the exam terminal:
+   nano filename.sh    (save: Ctrl+O, Enter, exit: Ctrl+X)
+   OR
+   vi filename.sh      (press 'i' to insert, Esc then ':wq' to save & quit)
+
+
+================================================================================
+PRACTICAL 1: Study of Basic Linux Commands
+================================================================================
+Run these commands step by step in Terminal:
+
+  pwd                     # Display current working directory
+  ls                      # List files and directories
+  mkdir testdir           # Create a directory named testdir
+  cd testdir              # Change into testdir
+  pwd                     # Verify you are inside testdir
+  touch file1.txt         # Create an empty file file1.txt
+  cp file1.txt file2.txt  # Copy file1.txt to file2.txt
+  mv file2.txt new.txt    # Rename/Move file2.txt to new.txt
+  cat > new.txt           # Write text into new.txt (type text, press Ctrl+D to save)
+  cat new.txt             # Display contents of new.txt
+  rm file1.txt            # Delete file1.txt
+  rm new.txt              # Delete new.txt
+  cd ..                   # Go back to parent directory
+  rmdir testdir           # Remove empty directory testdir
+  date                    # Display current date and time
+  cal                     # Display calendar
+  whoami                  # Display current username
+  who                     # Display logged-in users
+  history                 # Show command history
+  man ls                  # Show manual/help for ls (press 'q' to quit)
+  clear                   # Clear the terminal screen
+  chmod +x file.sh        # Give execute permission to a script
+
+
+================================================================================
+PRACTICAL 2: Study of Shell Programming (prog.sh)
+================================================================================
+Step 1: Create the file:
+  nano prog.sh
+  (Paste the code from prog.sh and save)
+
+Step 2: Give execute permission:
+  chmod +x prog.sh
+
+Step 3: Run the script:
+  ./prog.sh
+
+Sample Input & Output:
+  Enter your name:
+  Dhaval
+  Welcome Dhaval
+
+
+================================================================================
+PRACTICAL 3: Sum of All Digits of a Given Number (sumdigits.sh)
+================================================================================
+Step 1: Create the file:
+  nano sumdigits.sh
+
+Step 2: Give execute permission:
+  chmod +x sumdigits.sh
+
+Step 3: Run the script:
+  ./sumdigits.sh
+
+Sample Input & Output:
+  Enter a number:
+  12345
+  Sum of digits = 15
+
+
+================================================================================
+PRACTICAL 4: Validate Entered Date in dd-mm-yyyy Format (datecheck.sh)
+================================================================================
+Step 1: Create the file:
+  nano datecheck.sh
+
+Step 2: Give execute permission:
+  chmod +x datecheck.sh
+
+Step 3: Run the script:
+  ./datecheck.sh
+
+Sample Input & Output 1:
+  Enter date (dd-mm-yyyy):
+  15-08-2025
+  Valid Date
+
+Sample Input & Output 2:
+  Enter date (dd-mm-yyyy):
+  31-04-2025
+  Invalid Date
+
+
+================================================================================
+PRACTICAL 5: Check Whether Entered String is Palindrome or Not (palindrome.sh)
+================================================================================
+Step 1: Create the file:
+  nano palindrome.sh
+
+Step 2: Give execute permission:
+  chmod +x palindrome.sh
+
+Step 3: Run the script:
+  ./palindrome.sh
+
+Sample Input & Output 1:
+  Enter a string:
+  madam
+  String is Palindrome
+
+Sample Input & Output 2:
+  Enter a string:
+  hello
+  String is Not Palindrome
+
+
+================================================================================
+PRACTICAL 6: Say Good Morning/Afternoon/Evening on Login (greeting.sh)
+================================================================================
+Step 1: Create the file:
+  nano greeting.sh
+
+Step 2: Give execute permission:
+  chmod +x greeting.sh
+
+Step 3: Run the script manually:
+  ./greeting.sh
+
+Optional (To make it run automatically when you log in on Red Hat Linux):
+  echo "$PWD/greeting.sh" >> ~/.bash_profile
+  (Then test by opening a login shell:  bash -l)
+
+Sample Output:
+  Good Morning!    (if hour < 12)
+  Good Afternoon!  (if 12 <= hour < 17)
+  Good Evening!    (if hour >= 17)
+
+
+================================================================================
+PRACTICAL 7: C Program to Create a Child Process (child.c)
+================================================================================
+NOTE FOR EXAM: The printed lab manual missed "pid = fork();" before the if-else!
+It is fixed in child.c. Make sure you include "pid = fork();" in the exam!
+
+Step 1: Create the file:
+  nano child.c
+
+Step 2: Compile using gcc:
+  gcc child.c -o child
+
+Step 3: Run the executable:
+  ./child
+
+Sample Output (order of Parent/Child may vary):
+  Parent Process
+  Parent PID = 1234
+  Child Process
+  Child PID = 1235
+
+
+================================================================================
+PRACTICAL 8: Largest of Three Numbers Using Command-Line Arguments (largest.c)
+================================================================================
+Step 1: Create the file:
+  nano largest.c
+
+Step 2: Compile using gcc:
+  gcc largest.c -o largest
+
+Step 3: Run with 3 numbers as command-line arguments:
+  ./largest 25 40 18
+
+Sample Output:
+  Largest Number = 40
+
+
+================================================================================
+PRACTICAL 9: Printing Patterns Using for Loop (pattern.sh)
+================================================================================
+Step 1: Create the file:
+  nano pattern.sh
+
+Step 2: Give execute permission:
+  chmod +x pattern.sh
+
+Step 3: Run the script:
+  ./pattern.sh
+
+Sample Input & Output:
+  Enter the number of rows:
+  5
+  *
+  * *
+  * * *
+  * * * *
+  * * * * *
+
+
+================================================================================
+PRACTICAL 10: Determine Whether a Given File Exists or Not (filecheck.sh)
+================================================================================
+Step 1: Create a test file (optional, to test "File exists"):
+  touch test.txt
+
+Step 2: Create the script:
+  nano filecheck.sh
+
+Step 3: Give execute permission:
+  chmod +x filecheck.sh
+
+Step 4: Run the script:
+  ./filecheck.sh
+
+Sample Input & Output 1:
+  Enter file name:
+  test.txt
+  File exists.
+
+Sample Input & Output 2:
+  Enter file name:
+  sample.txt
+  File does not exist.
+
+
+================================================================================
+PRACTICAL 11: C Program for Process Creation Using GCC Compiler (process.c)
+================================================================================
+Step 1: Create the file:
+  nano process.c
+
+Step 2: Compile using gcc:
+  gcc process.c -o process
+
+Step 3: Run the executable:
+  ./process
+
+Sample Output:
+  Process ID = 2345
+  Process ID = 2346
+
+
+================================================================================
+PRACTICAL 12: Implementation of FCFS & Round Robin Scheduling (fcfs.c & rr.c)
+================================================================================
+--- Part A: FCFS (First Come First Serve) ---
+Step 1: Create the file:
+  nano fcfs.c
+
+Step 2: Compile:
+  gcc fcfs.c -o fcfs
+
+Step 3: Run:
+  ./fcfs
+
+Sample Input:
+  Enter number of processes: 3
+  Enter Burst Time of P1: 10
+  Enter Burst Time of P2: 5
+  Enter Burst Time of P3: 8
+
+Sample Output:
+  P1      BT=10   WT=0    TAT=10
+  P2      BT=5    WT=10   TAT=15
+  P3      BT=8    WT=15   TAT=23
+
+  Average Waiting Time = 8.33
+  Average Turnaround Time = 16.00
+
+--- Part B: Round Robin ---
+Step 1: Create the file:
+  nano rr.c
+
+Step 2: Compile:
+  gcc rr.c -o rr
+
+Step 3: Run:
+  ./rr
+
+Sample Input:
+  Enter number of processes: 3
+  Enter Burst Time of P1: 10
+  Enter Burst Time of P2: 5
+  Enter Burst Time of P3: 8
+  Enter Time Quantum: 2
+
+Sample Output:
+  P2 completed at time 13
+  P3 completed at time 21
+  P1 completed at time 23
+
+
+================================================================================
+PRACTICAL 13: Implementation of Banker's Algorithm (banker.c)
+================================================================================
+Step 1: Create the file:
+  nano banker.c
+
+Step 2: Compile:
+  gcc banker.c -o banker
+
+Step 3: Run:
+  ./banker
+
+Sample Input:
+  Enter number of processes: 3
+  Enter number of resources: 3
+  Enter Allocation Matrix:
+  0 1 0
+  2 0 0
+  3 0 2
+  Enter Maximum Matrix:
+  7 5 3
+  3 2 2
+  9 0 2
+  Enter Available Resources:
+  3 3 2
+
+Sample Output:
+  Safe Sequence: P1 P2 P3
+================================================================================
